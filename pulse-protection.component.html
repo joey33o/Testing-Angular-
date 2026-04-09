@@ -1,0 +1,728 @@
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="grid-bg"></div>
+
+<div *ngIf="activeView === 'login'" class="view active">
+  <div class="top-auth">
+    <div class="logo">
+      <div class="logo-icon">PP</div>
+      <div class="logo-text">Pulse <span>Protection</span></div>
+    </div>
+    <div class="auth-switch">
+      No account?
+      <button type="button" class="link-btn" (click)="show('register')">
+        Register here
+      </button>
+    </div>
+  </div>
+  <div class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-head">
+        <h2>Sign In</h2>
+        <p>Access your Pulse Protection workspace</p>
+      </div>
+      <div class="auth-body">
+        <div class="fg">
+          <label>Username</label>
+          <input
+            type="text"
+            [(ngModel)]="loginUser"
+            placeholder="Enter your username"
+          />
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input
+              [type]="showLoginPass ? 'text' : 'password'"
+              [(ngModel)]="loginPass"
+              placeholder="Enter your password"
+            />
+            <button
+              class="pass-toggle"
+              type="button"
+              (click)="showLoginPass = !showLoginPass"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+        <div class="err" *ngIf="loginErr">{{ loginErr }}</div>
+        <button
+          class="btn btn-primary btn-block"
+          type="button"
+          (click)="doLogin()"
+        >
+          Sign In
+        </button>
+      </div>
+      <div class="auth-foot">
+        Demo users: user1/pass123, it1/pass123, admin/pass123
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="activeView === 'register'" class="view active">
+  <div class="top-auth">
+    <div class="logo">
+      <div class="logo-icon">PP</div>
+      <div class="logo-text">Pulse <span>Protection</span></div>
+    </div>
+    <div class="auth-switch">
+      Have an account?
+      <button type="button" class="link-btn" (click)="show('login')">
+        Sign in
+      </button>
+    </div>
+  </div>
+  <div class="auth-screen">
+    <div class="auth-card wide">
+      <div class="auth-head">
+        <h2>Create Account</h2>
+        <p>Join the Pulse Protection IT platform</p>
+      </div>
+      <div class="auth-body">
+        <div class="fg">
+          <label>Account Type</label>
+          <div class="role-cards">
+            <button
+              class="role-card"
+              type="button"
+              [class.selected]="regRole === 'user'"
+              (click)="selectRole('user')"
+            >
+              User
+            </button>
+            <button
+              class="role-card"
+              type="button"
+              [class.selected]="regRole === 'it'"
+              (click)="selectRole('it')"
+            >
+              IT Assistant
+            </button>
+            <button
+              class="role-card"
+              type="button"
+              [class.selected]="regRole === 'admin'"
+              (click)="selectRole('admin')"
+            >
+              Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="fg-row">
+          <div class="fg">
+            <label>Username</label>
+            <input type="text" [(ngModel)]="regUser" placeholder="john_doe" />
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <input
+              type="email"
+              [(ngModel)]="regEmail"
+              placeholder="you@company.com"
+            />
+          </div>
+        </div>
+
+        <div class="fg-row">
+          <div class="fg">
+            <label>Date of Birth</label>
+            <input type="text" [(ngModel)]="regDob" placeholder="mm-dd-yyyy" />
+          </div>
+          <div class="fg">
+            <label>Department</label>
+            <select [(ngModel)]="regDept">
+              <option value="">Select dept</option>
+              <option>Engineering</option>
+              <option>Finance</option>
+              <option>HR</option>
+              <option>Marketing</option>
+              <option>Operations</option>
+              <option>IT</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div *ngIf="regRole === 'user'" class="hw-section">
+          <div class="hw-section-title">Hardware Specifications</div>
+          <div class="fg-row">
+            <div class="fg">
+              <label>Device Brand</label>
+              <input
+                type="text"
+                [(ngModel)]="regHw.brand"
+                placeholder="Dell, HP, Apple"
+              />
+            </div>
+            <div class="fg">
+              <label>Device Model</label>
+              <input
+                type="text"
+                [(ngModel)]="regHw.model"
+                placeholder="Latitude 5540"
+              />
+            </div>
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label>Operating System</label>
+              <input
+                type="text"
+                [(ngModel)]="regHw.os"
+                placeholder="Windows 11"
+              />
+            </div>
+            <div class="fg">
+              <label>RAM</label>
+              <input type="text" [(ngModel)]="regHw.ram" placeholder="16 GB" />
+            </div>
+          </div>
+          <div class="fg">
+            <label>Additional Notes</label>
+            <input
+              type="text"
+              [(ngModel)]="regHw.notes"
+              placeholder="Docking station, dual monitors"
+            />
+          </div>
+        </div>
+
+        <div class="fg-row">
+          <div class="fg">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input
+                [type]="showRegPass ? 'text' : 'password'"
+                [(ngModel)]="regPass"
+                placeholder="Create password"
+              />
+              <button
+                class="pass-toggle"
+                type="button"
+                (click)="showRegPass = !showRegPass"
+              >
+                Show
+              </button>
+            </div>
+            <div class="strength-bar">
+              <div
+                class="strength-fill"
+                [style.width]="strength.width"
+                [style.background]="strength.color"
+              ></div>
+            </div>
+            <div class="strength-lbl" [style.color]="strength.color">
+              Strength: {{ strength.label }}
+            </div>
+          </div>
+          <div class="fg">
+            <label>Confirm Password</label>
+            <div class="pass-wrap">
+              <input
+                [type]="showRegPass2 ? 'text' : 'password'"
+                [(ngModel)]="regPass2"
+                placeholder="Repeat password"
+              />
+              <button
+                class="pass-toggle"
+                type="button"
+                (click)="showRegPass2 = !showRegPass2"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="err" *ngIf="registerErr">{{ registerErr }}</div>
+        <button
+          class="btn btn-primary btn-block"
+          type="button"
+          (click)="doRegister()"
+        >
+          Create Account
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="activeView === 'dash' && currentUser" class="view active">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="logo">
+          <div class="logo-icon">PP</div>
+          <div class="logo-text">Pulse <span>Protection</span></div>
+        </div>
+        <div class="sidebar-role">
+          Logged in as {{ roleTitle(currentUser.role) }}
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button
+          type="button"
+          class="nav-item"
+          *ngFor="let item of sidebarItems"
+          [class.active]="item.panel === currentPanel"
+          (click)="goPanel(item.panel)"
+        >
+          {{ item.label }}
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <button
+          type="button"
+          class="btn btn-outline btn-block"
+          (click)="doLogout()"
+        >
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-title">
+          {{ selectedTicket ? "Ticket #" + selectedTicket.id : topbarTitle }}
+        </div>
+        <div class="status-pill">All Systems Operational</div>
+      </div>
+
+      <div class="page-body" *ngIf="!selectedTicket">
+        <ng-container [ngSwitch]="currentPanel">
+          <ng-container *ngSwitchCase="'dashboard'">
+            <div *ngIf="currentUser.role === 'user'" class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-val">{{ myTickets.length }}</div>
+                <div class="stat-lbl">Total Tickets</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">{{ myOpenTicket ? 1 : 0 }}</div>
+                <div class="stat-lbl">Open Tickets</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">
+                  {{ myTickets.length - (myOpenTicket ? 1 : 0) }}
+                </div>
+                <div class="stat-lbl">Closed Tickets</div>
+              </div>
+            </div>
+
+            <div *ngIf="currentUser.role === 'it'" class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-val">{{ pendingTickets.length }}</div>
+                <div class="stat-lbl">Pending Queue</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">{{ myActiveAssignment ? 1 : 0 }}</div>
+                <div class="stat-lbl">My Assignment</div>
+              </div>
+            </div>
+
+            <div *ngIf="currentUser.role === 'admin'" class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-val">{{ tickets.length }}</div>
+                <div class="stat-lbl">Total Tickets</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">{{ pendingTickets.length }}</div>
+                <div class="stat-lbl">Pending</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">
+                  {{ tickets.filter(t => t.status === 'active').length }}
+                </div>
+                <div class="stat-lbl">Active</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">
+                  {{ tickets.filter(t => t.status === 'completed').length }}
+                </div>
+                <div class="stat-lbl">Completed</div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'create-ticket'">
+            <div *ngIf="!canCreateTicket()" class="limit-banner">
+              You already have an open ticket. Please wait until it is
+              completed.
+            </div>
+
+            <div *ngIf="canCreateTicket()" class="form-card">
+              <div class="form-card-head"><h2>Open New Ticket</h2></div>
+              <div class="form-card-body">
+                <div class="fg">
+                  <label>Subject</label>
+                  <input type="text" [(ngModel)]="createSubject" />
+                </div>
+                <div class="fg-row">
+                  <div class="fg">
+                    <label>Category</label>
+                    <select [(ngModel)]="createCategory">
+                      <option value="">Select category</option>
+                      <option>Network</option>
+                      <option>Software</option>
+                      <option>Hardware</option>
+                      <option>Access / Permissions</option>
+                      <option>Email</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Priority</label>
+                    <select [(ngModel)]="createPriority">
+                      <option value="">Select priority</option>
+                      <option>Low</option>
+                      <option>Medium</option>
+                      <option>High</option>
+                      <option>Critical</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fg">
+                  <label>Description</label>
+                  <textarea [(ngModel)]="createDesc"></textarea>
+                </div>
+                <div class="err" *ngIf="createErr">{{ createErr }}</div>
+              </div>
+              <div class="form-card-foot">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="submitTicket()"
+                >
+                  Submit Ticket
+                </button>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'my-ticket'">
+            <div
+              class="table-card"
+              *ngIf="myTickets.length > 0; else noMyTickets"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let t of myTickets" (click)="viewTicket(t.id)">
+                    <td>{{ t.id }}</td>
+                    <td>{{ t.subject }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="statusClass(t.status)">{{
+                        t.status
+                      }}</span>
+                    </td>
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="priorityClass(t.priority)"
+                        >{{ t.priority }}</span
+                      >
+                    </td>
+                    <td>{{ t.updatedAt }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ng-template #noMyTickets
+              ><div class="empty">No tickets yet.</div></ng-template
+            >
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'ticket-queue'">
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Owner</th>
+                    <th>Priority</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let t of pendingTickets">
+                    <td>{{ t.id }}</td>
+                    <td>{{ t.subject }}</td>
+                    <td>{{ t.owner }}</td>
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="priorityClass(t.priority)"
+                        >{{ t.priority }}</span
+                      >
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-success btn-sm"
+                        [disabled]="!!myActiveAssignment"
+                        (click)="openAssignModal(t.id)"
+                      >
+                        Accept
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'my-assignment'">
+            <div
+              *ngIf="myActiveAssignment; else noAssignment"
+              class="table-card"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Owner</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ myActiveAssignment.id }}</td>
+                    <td>{{ myActiveAssignment.subject }}</td>
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="statusClass(myActiveAssignment.status)"
+                        >{{ myActiveAssignment.status }}</span
+                      >
+                    </td>
+                    <td>{{ myActiveAssignment.owner }}</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-primary btn-sm"
+                        (click)="markComplete(myActiveAssignment.id)"
+                      >
+                        Mark Completed
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ng-template #noAssignment
+              ><div class="empty">No active assignment.</div></ng-template
+            >
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'all-tickets'">
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Owner</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let t of tickets">
+                    <td>{{ t.id }}</td>
+                    <td>{{ t.subject }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="statusClass(t.status)">{{
+                        t.status
+                      }}</span>
+                    </td>
+                    <td>{{ t.owner }}</td>
+                    <td>{{ t.assignedTo || "-" }}</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-outline btn-sm"
+                        (click)="viewTicket(t.id)"
+                      >
+                        View
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm"
+                        *ngIf="t.status === 'completed'"
+                        (click)="openDeleteModal(t.id)"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'audit-log'">
+            <div class="table-card">
+              <div
+                class="audit-entry"
+                *ngFor="let a of auditLog.slice().reverse()"
+              >
+                <div class="audit-icon">{{ a.icon }}</div>
+                <div>
+                  <div>{{ a.msg }}</div>
+                  <div class="audit-time">{{ a.time }}</div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'users'">
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let a of accounts">
+                    <td>{{ a.username }}</td>
+                    <td>{{ a.email }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="roleClass(a.role)">{{
+                        roleLabel(a.role)
+                      }}</span>
+                    </td>
+                    <td>{{ a.dept }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <div class="page-body" *ngIf="selectedTicket as t">
+        <div class="ticket-detail">
+          <div class="td-head">
+            <div class="td-title">{{ t.subject }}</div>
+            <div class="td-meta">
+              <span class="badge" [ngClass]="statusClass(t.status)">{{
+                t.status
+              }}</span>
+              <span class="badge" [ngClass]="priorityClass(t.priority)">{{
+                t.priority
+              }}</span>
+            </div>
+          </div>
+          <div class="td-body">
+            <p>{{ t.desc }}</p>
+          </div>
+          <div class="td-actions">
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              (click)="backFromTicket()"
+            >
+              Back
+            </button>
+            <button
+              *ngIf="
+                currentUser.role === 'it' &&
+                t.status === 'active' &&
+                t.assignedTo === currentUser.username
+              "
+              type="button"
+              class="btn btn-primary btn-sm"
+              (click)="markComplete(t.id)"
+            >
+              Mark Completed
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" [class.show]="toastVisible">
+  <span>{{ toastIcon }}</span>
+  <span>{{ toastMsg }}</span>
+</div>
+
+<div class="modal-overlay" [class.open]="assignModalOpen">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Accept Ticket</h3>
+      <button type="button" class="modal-close" (click)="closeAssignModal()">
+        x
+      </button>
+    </div>
+    <div class="modal-body">Accept {{ pendingAssignTicketId }}?</div>
+    <div class="modal-foot">
+      <button
+        type="button"
+        class="btn btn-outline btn-sm"
+        (click)="closeAssignModal()"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="confirmAssign()"
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.open]="deleteModalOpen">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Delete Ticket</h3>
+      <button type="button" class="modal-close" (click)="closeDeleteModal()">
+        x
+      </button>
+    </div>
+    <div class="modal-body">
+      Delete {{ pendingDeleteTicketId }} permanently?
+    </div>
+    <div class="modal-foot">
+      <button
+        type="button"
+        class="btn btn-outline btn-sm"
+        (click)="closeDeleteModal()"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger btn-sm"
+        (click)="confirmDelete()"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
